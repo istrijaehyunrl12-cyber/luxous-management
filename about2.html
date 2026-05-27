@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>LUXOUS MANAGEMENT | Profil Instansi</title>
+    <!-- Bootstrap 5 CSS (Online) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 (Ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: fixed;
+        }
+
+        /* Tema Warna: Merah #E63946, Hitam #1A1A1A, Kuning #F4A261, Putih #FFFFFF */
+        :root {
+            --merah: #E63946;
+            --hitam: #1A1A1A;
+            --kuning: #F4A261;
+            --putih: #FFFFFF;
+        }
+
+        /* Slide Container - Horizontal slide hanya melalui menu */
+        .slides-container {
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slides-wrapper {
+            display: flex;
+            flex-direction: row;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.3s ease-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 80px 1.5rem 1.5rem 1.5rem;
+            position: relative;
+        }
+
+        /* Scroll halus dalam slide */
+        .slide::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: var(--merah);
+        }
+
+        /* Navbar Touch */
+        .navbar {
+            background-color: var(--hitam);
+            padding: 0.8rem 1rem;
+            border-bottom: 3px solid var(--merah);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+        }
+        .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--merah) !important;
+        }
+        .navbar-brand span {
+            color: var(--kuning);
+        }
+        .navbar-toggler {
+            border-color: var(--kuning);
+            background-color: rgba(244,162,97,0.2);
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(244,162,97,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        .nav-link {
+            color: var(--putih) !important;
+            font-weight: 500;
+            padding: 12px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .nav-link:active {
+            background-color: rgba(244,162,97,0.3);
+        }
+        .nav-link.active-slide {
+            color: var(--kuning) !important;
+            border-bottom: 2px solid var(--kuning);
+        }
+
+        /* Gaya Konten dalam Slide */
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--merah);
+            border-left: 6px solid var(--kuning);
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+        .btn-custom {
+            background-color: var(--merah);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            border: none;
+            font-size: 1rem;
+            min-height: 52px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .btn-custom:active {
+            background-color: var(--kuning);
+            color: var(--hitam);
+        }
+        .btn-outline-light {
+            border: 2px solid var(--kuning);
+            color: var(--kuning);
+            background: transparent;
+            border-radius: 40px;
+            padding: 10px 24px;
+            min-height: 48px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .btn-outline-light:active {
+            background-color: var(--kuning);
+            color: var(--hitam);
+        }
+        .card-instansi {
+            background: #222;
+            border: 1px solid var(--merah);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .service-box {
+            background: var(--hitam);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--merah);
+            height: 100%;
+        }
+        .service-box i {
+            font-size: 2.5rem;
+            color: var(--kuning);
+            margin-bottom: 1rem;
+        }
+        .service-box h4 {
+            color: var(--putih);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .img-gallery {
+            border-radius: 16px;
+            width: 100%;
+            border: 2px solid var(--kuning);
+        }
+        footer {
+            background-color: #0f0f0f;
+            color: #ccc;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+            border-radius: 16px;
+        }
+        .bg-dark-custom {
+            background-color: var(--hitam);
+        }
+        .hero {
+            background: #0d0d0d;
+        }
+
+        /* Responsif Smartphone */
+        @media (max-width: 576px) {
+            .slide {
+                padding: 70px 1rem 1rem 1rem;
+            }
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .nav-link {
+                padding: 10px 16px;
+                text-align: center;
+            }
+            .service-box h4 {
+                font-size: 1rem;
+            }
+        }
+
+        button, a, .nav-link {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar Touch - Sumber Navigasi Utama -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">LUXOUS <span>MANAGEMENT</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Menu navigasi">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link slide-nav active-slide" data-slide="0" href="#">BERANDA</a></li>
+                <li class="nav-item"><a class="nav-link slide-nav" data-slide="1" href="#">TENTANG</a></li>
+                <li class="nav-item"><a class="nav-link slide-nav" data-slide="2" href="#">LAYANAN</a></li>
+                <li class="nav-item"><a class="nav-link slide-nav" data-slide="3" href="#">GALERI</a></li>
+                <li class="nav-item"><a class="nav-link slide-nav" data-slide="4" href="#">KONTAK</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Slide Container - Tanpa navigasi kanan/kiri, hanya menu -->
+<div class="slides-container">
+    <div class="slides-wrapper" id="slidesWrapper">
+        
+        <!-- SLIDE 0 - BERANDA -->
+        <div class="slide hero">
+            <div class="container h-100 d-flex align-items-center">
+                <div class="row align-items-center g-4 w-100">
+                    <div class="col-12 col-md-7">
+                        <small class="text-warning"><i class="fas fa-crown me-1"></i> EXCELLENCE & PRESTIGE</small>
+                        <h1 class="display-4 fw-bold mt-3" style="color: var(--putih);">LUXOUS <span style="color: var(--merah);">MANAGEMENT</span></h1>
+                        <p class="lead mt-3" style="color: #ddd;">Mitra terpercaya untuk manajemen bisnis, event, dan konsultasi profesional. Hadir dengan solusi premium untuk instansi modern.</p>
+                        <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
+                            <button class="btn-custom" onclick="alert('Hubungi kami via menu KONTAK!')"><i class="fas fa-arrow-right me-2"></i>Jelajahi Layanan</button>
+                            <button class="btn-outline-light" onclick="goToSlide(1)">Pelajari Lebih</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <img src="https://picsum.photos/id/104/600/500" class="img-fluid rounded-4" alt="Luxous Management Office" style="border: 3px solid var(--kuning);">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 1 - TENTANG INSTANSI -->
+        <div class="slide bg-dark-custom">
+            <div class="container">
+                <div class="section-title">Tentang <span style="color: var(--kuning);">Kami</span></div>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <h3 style="color: var(--merah); font-weight: 700;">LUXOUS MANAGEMENT</h3>
+                        <p style="font-size: 1.1rem;">Didirikan pada tahun 2020, Luxous Management hadir sebagai biro konsultasi dan manajemen terkemuka. Kami berfokus pada pengembangan instansi, corporate event, serta strategi brand activation dengan sentuhan eksklusif.</p>
+                        <p><i class="fas fa-check-circle text-warning me-2"></i> 150+ Klien puas di seluruh Indonesia</p>
+                        <p><i class="fas fa-check-circle text-warning me-2"></i> 20+ Event bergengsi setiap tahun</p>
+                        <p><i class="fas fa-check-circle text-warning me-2"></i> Tim profesional tersertifikasi</p>
+                        <button class="btn-custom mt-2" onclick="alert('Terima kasih tertarik dengan Luxous Management! Silakan hubungi via menu KONTAK')">Hubungi Kami →</button>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card-instansi p-3">
+                            <img src="https://picsum.photos/id/20/700/400" class="img-fluid rounded-3" alt="Kantor Manajemen">
+                            <div class="mt-3 text-center">
+                                <span class="badge bg-danger px-3 py-2">Kantor Pusat Jakarta</span>
+                                <p class="mt-2">Kami mengedepankan integritas, inovasi, dan kemewahan dalam setiap layanan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 - LAYANAN -->
+        <div class="slide" style="background: #111;">
+            <div class="container">
+                <div class="section-title">Layanan <span style="color: var(--kuning);">Premium</span></div>
+                <div class="row g-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="service-box">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Konsultasi Bisnis</h4>
+                            <p>Strategi pengembangan perusahaan & analisis pasar.</p>
+                            <button class="btn btn-sm btn-outline-warning mt-2" onclick="alert('Konsultasi bisnis - hubungi: contact@luxous.com')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="service-box">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h4>Event Organizer</h4>
+                            <p>Perencanaan event corporate, gala dinner, & launching produk.</p>
+                            <button class="btn btn-sm btn-outline-warning mt-2" onclick="alert('Event Organizer - dapatkan penawaran terbaik')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="service-box">
+                            <i class="fas fa-bullhorn"></i>
+                            <h4>Brand Activation</h4>
+                            <p>Meningkatkan awareness & engagement audiens.</p>
+                            <button class="btn btn-sm btn-outline-warning mt-2" onclick="alert('Brand Activation siap mendongkrak merek Anda')">Detail</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="service-box">
+                            <i class="fas fa-building"></i>
+                            <h4>Manajemen Instansi</h4>
+                            <p>Optimalisasi operasional & sumber daya manusia.</p>
+                            <button class="btn btn-sm btn-outline-warning mt-2" onclick="alert('Manajemen Instansi profesional bersama Luxous')">Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 - GALERI -->
+        <div class="slide bg-dark-custom">
+            <div class="container">
+                <div class="section-title">Galeri <span style="color: var(--kuning);">Kegiatan</span></div>
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <img src="https://picsum.photos/id/29/400/300" class="img-gallery" alt="Event 1">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <img src="https://picsum.photos/id/91/400/300" class="img-gallery" alt="Meeting">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <img src="https://picsum.photos/id/26/400/300" class="img-gallery" alt="Gala Dinner">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <img src="https://picsum.photos/id/169/400/300" class="img-gallery" alt="Workshop">
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button class="btn-custom" onclick="alert('Instagram: @luxousmanagement')"><i class="fab fa-instagram me-2"></i>Ikuti Kami</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 - KONTAK -->
+        <div class="slide">
+            <div class="container">
+                <div class="section-title">Hubungi <span style="color: var(--kuning);">Kami</span></div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card-instansi p-4 h-100">
+                            <h4><i class="fas fa-map-marker-alt text-danger me-2"></i> Alamat</h4>
+                            <p>Menara Luxous, Lantai 12, Jl. Sudirman No. 88, Jakarta Selatan</p>
+                            <h4><i class="fas fa-phone-alt text-warning me-2"></i> Telepon</h4>
+                            <p>+62 21 1234 5678</p>
+                            <h4><i class="fas fa-envelope text-danger me-2"></i> Email</h4>
+                            <p>hello@luxousmanagement.com</p>
+                            <div class="d-flex gap-3 mt-3 flex-wrap">
+                                <button class="btn-outline-light" onclick="alert('WhatsApp: +62 812 3456 7890')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                                <button class="btn-outline-light" onclick="alert('Instagram: @luxousmanagement')"><i class="fab fa-instagram"></i> Instagram</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="bg-black p-4 rounded-4" style="border-left: 6px solid var(--merah);">
+                            <h4 style="color: var(--kuning);">Kirim Pesan Cepat</h4>
+                            <input type="text" class="form-control mb-3 bg-dark text-white" placeholder="Nama Anda" id="namaPengunjung">
+                            <input type="email" class="form-control mb-3 bg-dark text-white" placeholder="Email">
+                            <textarea rows="3" class="form-control bg-dark text-white" placeholder="Pesan ..."></textarea>
+                            <button class="btn-custom w-100 mt-3" onclick="alert('Terima kasih '+document.getElementById('namaPengunjung').value+', tim kami akan menghubungi Anda.')">Kirim Pesan</button>
+                        </div>
+                    </div>
+                </div>
+                <footer class="mt-4">
+                    <p>© 2025 LUXOUS MANAGEMENT — Menginspirasi Keunggulan.<br><span style="color: var(--kuning);">#RedBlackYellowWhite</span></p>
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Sistem Slide - Hanya melalui navigasi menu (tanpa tombol kiri/kanan, tanpa swipe)
+    let currentSlide = 0;
+    const slidesWrapper = document.getElementById('slidesWrapper');
+    const totalSlides = document.querySelectorAll('.slide').length;
+    const navLinks = document.querySelectorAll('.slide-nav');
+
+    function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        if (index === currentSlide) return;
+        
+        currentSlide = index;
+        const offset = -currentSlide * 100;
+        slidesWrapper.style.transform = `translateX(${offset}%)`;
+        
+        // Update active class pada menu
+        navLinks.forEach((link, i) => {
+            if (parseInt(link.getAttribute('data-slide')) === currentSlide) {
+                link.classList.add('active-slide');
+            } else {
+                link.classList.remove('active-slide');
+            }
+        });
+        
+        // Tutup navbar mobile setelah klik (touch friendly)
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+            new bootstrap.Collapse(navbarCollapse).toggle();
+        }
+    }
+
+    // Event listener untuk setiap menu navigasi
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const slideIndex = parseInt(this.getAttribute('data-slide'));
+            if (!isNaN(slideIndex)) {
+                goToSlide(slideIndex);
+            }
+        });
+        
+        // Untuk sentuhan langsung di HP
+        link.addEventListener('touchstart', function(e) {
+            const slideIndex = parseInt(this.getAttribute('data-slide'));
+            if (!isNaN(slideIndex)) {
+                e.preventDefault();
+                goToSlide(slideIndex);
+            }
+        });
+    });
+
+    // Tombol "Pelajari Lebih" di slide beranda menggunakan fungsi global
+    window.goToSlide = goToSlide;
+
+    // Inisialisasi slide pertama
+    goToSlide(0);
+</script>
+</body>
+</html>
